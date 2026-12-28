@@ -67,7 +67,7 @@ Import [assistenza_informatica.sql](assistenza_informatica.sql) into your MySQL 
 
 ### 3. Configure environment variables
 
-Create a `.env` file in the project root (already excluded from Git by `.gitignore`):
+Create a `.env` file in the project root :
 
 ```env
 DB_HOST=localhost
