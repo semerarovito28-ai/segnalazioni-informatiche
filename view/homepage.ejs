@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <link rel="stylesheet" href="/style/style.css">
+    <link rel="icon" href="/style/favicon.ico" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segnalazioni Informatica</title>
+</head>
+<body>
+    <%- include('navbar') %>
+    <main>
+        <p>Il portale che semplifica la gestione delle segnalazioni informatiche e le richieste di assistenza tecnica</p>
+        <p>Segnalazioni salvate: <%= num_segnalazioni %></p>
+        <p>Segnalazioni aperte: <%= segnalazioni_aperte %></p>
+        <p>Segnalazioni in lavorazione: <%= segnalazioni_lavorazione %></p>
+        <p>Segnalazioni risolte: <%= segnalazioni_risolte %></p>
+        <p>Segnalazioni prioritarie: <%= segnalazioni_priorita %></p>
+    </main>
+    <%- include('footer') %>
+</body>
+</html>

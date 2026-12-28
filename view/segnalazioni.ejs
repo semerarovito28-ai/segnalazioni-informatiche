@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style/style.css">
+    <link rel="icon" href="/style/favicon.ico" type="image/x-icon">
+    <title>Segnalazioni Informatica</title>
+</head>
+<body>
+    <%- include('navbar') %>
+    <main>
+    <h1>Segnalazioni</h1>
+    <p>Lista delle segnalazioni informatiche</p>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Descrizione</th>
+                <th>Stato</th>
+                <th>Priorità</th>
+                <th colspan="2">Azioni</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% segnalazioni.forEach(segnalazione => { %>
+                <tr>
+                    <td><%= segnalazione.id %></td>
+                    <td><%= segnalazione.descrizione %></td>
+                    <td><%= segnalazione.stato %></td>
+                    <td><%= segnalazione.priorita %></td>
+                    <td>
+                        <a href="/segnalazioni/<%= segnalazione.id %>">Dettagli</a>
+                    </td>
+                    <td>
+                        <%if(utente && (utente.ruolo === 'admin' || utente.ruolo === 'user' && segnalazione.utente_id === utente.id)){%>
+                            <a href="/segnalazioni/<%= segnalazione.id %>/modifica">Modifica</a>
+                        <% } %>
+                    </td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+    </main>
+    <%- include('footer') %>
+</body>
+</html>

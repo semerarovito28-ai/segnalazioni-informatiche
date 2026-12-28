@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style/style.css">
+    <link rel="icon" href="/style/favicon.ico" type="image/x-icon">
+    <title>Segnalazioni Informatica</title>
+</head>
+<body>
+    <%- include('navbar') %>
+    <h1>Dettaglio Segnalazione</h1>
+    <p><strong>ID:</strong> <%= segnalazione.id %></p>
+    <p><strong>Titolo:</strong> <%= segnalazione.titolo %></p>
+    <p><strong>Categoria:</strong> <%= segnalazione.categoria %></p>
+    <p><strong>Data:</strong> <%= segnalazione.data_creazione %></p>
+    <p><strong>Descrizione:</strong> <%= segnalazione.descrizione %></p>
+    <p><strong>Ambiente:</strong> <%= segnalazione.ambiente %></p>
+    <p><strong>Stato:</strong> <%= segnalazione.stato %></p>
+    <p><strong>Priorità:</strong> <%= segnalazione.priorita %></p>
+    <% if (utente && (utente.ruolo === 'admin' || utente.ruolo === 'user' && segnalazione.utente_id === utente.id)) { %>
+        <a href="/segnalazioni/<%= segnalazione.id %>/modifica">Modifica Segnalazione</a>
+    <% } %>
+    <%- include('footer') %>
+</body>
+</html>

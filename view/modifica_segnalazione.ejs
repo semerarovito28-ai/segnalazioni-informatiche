@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style/style.css">
+    <link rel="icon" href="/style/favicon.ico" type="image/x-icon">
+    <title>Segnalazioni Informatica</title>
+</head>
+<body>
+    <%- include('navbar') %>
+    <main>
+    <h1>Modifica Segnalazione</h1>
+    <form action="/segnalazioni/<%= segnalazione.id %>/modifica" method="POST">
+        <label for="titolo">Titolo:</label>
+        <input type="text" id="titolo" name="titolo" value="<%= segnalazione.titolo %>" required>
+        
+        <label for="categoria">Categoria:</label>
+        <input type="text" id="categoria" name="categoria" value="<%= segnalazione.categoria %>" required>
+        
+        <label for="descrizione">Descrizione:</label>
+        <textarea id="descrizione" name="descrizione" required><%= segnalazione.descrizione %></textarea>
+        
+        <label for="ambiente">Ambiente:</label>
+        <input type="text" id="ambiente" name="ambiente" value="<%= segnalazione.ambiente %>" required>
+        
+        <label for="stato">Stato:</label>
+        <% if (utente && utente.ruolo === "admin") { %>
+            <select id="stato" name="stato" required>
+                <option value="aperta" <%= segnalazione.stato === "aperta" ? "selected" : "" %>>Aperta</option>
+                <option value="in lavorazione" <%= segnalazione.stato === "in lavorazione" ? "selected" : "" %>>In lavorazione</option>
+                <option value="chiusa" <%= segnalazione.stato === "chiusa" ? "selected" : "" %>>Chiusa</option>
+            </select>
+        <% } else { %>
+            <select id="stato" disabled>
+                <option value="<%= segnalazione.stato %>" selected><%= segnalazione.stato %></option>
+            </select>
+            <input type="hidden" name="stato" value="<%= segnalazione.stato %>">
+        <% } %>
+        
+        <label for="priorita">Priorità:</label>
+        <select id="priorita" name="priorita" required>
+            <option value="bassa" <%= segnalazione.priorita === 'bassa' ? 'selected' : '' %>>Bassa</option>
+            <option value="media" <%= segnalazione.priorita === 'media' ? 'selected' : '' %>>Media</option>
+            <option value="alta" <%= segnalazione.priorita === 'alta' ? 'selected' : '' %>>Alta</option>
+        </select>
+        
+        <input type="submit" value="Modifica Segnalazione">
+        
+        <input type="button" value="Torna indietro" onclick="window.location.href='/segnalazioni/<%= segnalazione.id %>'">
+        
+        <% if (errore) { %>
+            <p class="errore"><%= errore %></p>
+        <% } %>
+    </form>
+    </main>
+    <%- include('footer') %>
+</body>
+</html>

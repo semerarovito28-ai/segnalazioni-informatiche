@@ -1,0 +1,24 @@
+<header>
+    <nav aria-label="Menu principale">
+        <div class="nav-links">
+            <a href="/" class="nav-brand">Segnalazioni digitali</a>
+            <a href="/segnalazioni">Segnalazioni</a>
+            <% if (typeof utente !== "undefined" && utente) { %>
+                <a href="/segnalazioni/nuova" class="nav-btn-primary">+ Nuova</a>
+            <% } %>
+        </div>
+
+        <div class="nav-user">
+            <% if (typeof utente !== "undefined" && utente) { %>
+                <span class="nav-username">
+                    <%= utente.username %> <small>(<%= utente.ruolo %>)</small>
+                </span>
+                <form action="/logout" method="POST">
+                    <button type="submit" class="nav-btn-logout">Logout</button>
+                </form>
+            <% } else { %>
+                <a href="/login" class="nav-btn-primary">Login</a>
+            <% } %>
+        </div>
+    </nav>
+</header>
