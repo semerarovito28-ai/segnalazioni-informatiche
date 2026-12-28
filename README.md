@@ -1,18 +1,18 @@
 # Segnalazioni Informatiche
 
-Applicazione web per gestire le segnalazioni informatiche e le richieste di assistenza tecnica, sviluppata con **Node.js**, **Express**, **EJS** e **MySQL**.
+Web application for managing IT support tickets and technical assistance requests, built with **Node.js**, **Express**, **EJS**, and **MySQL**.
 
-## Funzionalità principali
+## Key Features
 
-- **Dashboard in homepage**: riepilogo in tempo reale delle segnalazioni totali, prioritarie (`alta`), aperte, in lavorazione e chiuse.
-- **Autenticazione sicura**: login e logout con sessioni lato server (`express-session`) e password hashate con `bcrypt`.
-- **Gestione ruoli (`admin` e `user`)**:
-  - `admin`: può impostare/modificare lo stato e modificare qualsiasi segnalazione.
-  - `user`: crea nuove segnalazioni bloccate allo stato `aperta` e può modificare solo le proprie (senza cambiare lo stato).
-- **CRUD segnalazioni**: elenco completo, vista dettaglio, creazione e modifica.
-- **Interfaccia moderna e responsiva**: animazioni fluide, navbar e footer condivisi, favicon e **tema chiaro/scuro automatico** tramite `prefers-color-scheme`.
+- **Homepage dashboard**: live summary of total, high-priority (`alta`), open (`aperta`), in-progress (`in lavorazione`), and closed (`chiusa`) tickets.
+- **Secure authentication**: login and logout using server-side sessions (`express-session`) and `bcrypt`-hashed passwords.
+- **Role-based access control (`admin` and `user`)**:
+  - `admin`: can set/change ticket status and edit any ticket.
+  - `user`: new tickets are locked to `aperta` status, and users can only edit their own tickets (without changing status).
+- **Ticket CRUD**: full list view, detail view, creation, and editing.
+- **Modern responsive UI**: smooth animations, shared navbar and footer partials, favicon, and **automatic light/dark theme** via `prefers-color-scheme`.
 
-## Tecnologie utilizzate
+## Tech Stack
 
 - Node.js (CommonJS)
 - Express `5`
@@ -22,17 +22,17 @@ Applicazione web per gestire le segnalazioni informatiche e le richieste di assi
 - `bcrypt`
 - `dotenv`
 
-## Struttura del progetto
+## Project Structure
 
 ```text
 .
-├── index.js                      # Server Express e definizione delle rotte
-├── assistenza_informatica.sql    # Schema SQL del database e delle tabelle
+├── index.js                      # Express server and route definitions
+├── assistenza_informatica.sql    # MySQL database and tables schema
 ├── package.json
 ├── src/
-│   ├── database.js               # Pool di connessione MySQL
-│   ├── query.js                  # Query parametrizzate sul database
-│   └── password.js               # Hashing e verifica password (bcrypt)
+│   ├── database.js               # MySQL connection pool
+│   ├── query.js                  # Parameterized database queries
+│   └── password.js               # Password hashing and verification (bcrypt)
 ├── view/
 │   ├── homepage.ejs
 │   ├── segnalazioni.ejs
@@ -49,9 +49,9 @@ Applicazione web per gestire le segnalazioni informatiche e le richieste di assi
         └── favicon.ico
 ```
 
-## Installazione e avvio
+## Setup & Installation
 
-### 1. Clona il repository e installa le dipendenze
+### 1. Clone the repository and install dependencies
 
 ```bash
 git clone https://github.com/semerarovito28-ai/segnalazioni-informatiche.git
@@ -59,46 +59,46 @@ cd segnalazioni-informatiche
 npm install
 ```
 
-### 2. Crea il database MySQL
+### 2. Create the MySQL database
 
-Importa il file [assistenza_informatica.sql](assistenza_informatica.sql) nel tuo server MySQL per creare il database `assistenza_informatica` e le tabelle `utenti` e `segnalazioni`.
+Import [assistenza_informatica.sql](assistenza_informatica.sql) into your MySQL server to create the `assistenza_informatica` database along with the `utenti` and `segnalazioni` tables.
 
-> **Nota sulle password:** le password nella tabella `utenti` devono essere salvate in formato hash `bcrypt`. Puoi generarle usando la funzione `hashPassword()` in `src/password.js`.
+> **Password note:** passwords in the `utenti` table must be stored as `bcrypt` hashes. You can generate them using the `hashPassword()` helper in `src/password.js`.
 
-### 3. Configura il file `.env`
+### 3. Configure environment variables
 
-Crea un file `.env` nella cartella principale del progetto (già escluso da Git tramite `.gitignore`):
+Create a `.env` file in the project root (already excluded from Git by `.gitignore`):
 
 ```env
 DB_HOST=localhost
 DB_PORT=3306
-DB_USER=tuo_utente
-DB_PASSWORD=tua_password
+DB_USER=your_db_user
+DB_PASSWORD=your_db_password
 DB_NAME=assistenza_informatica
 APP_PORT=3000
-SESSION_SECRET=inserisci_una_chiave_segreta_casuale
+SESSION_SECRET=replace_with_a_random_secret_key
 ```
 
-### 4. Avvia il server
+### 4. Start the server
 
 ```bash
 npm start
 ```
 
-Apri il browser su `http://localhost:3000`.
+Open `http://localhost:3000` in your browser.
 
-## Rotte principali
+## Main Routes
 
-| Metodo | Rotta | Accesso | Descrizione |
+| Method | Route | Access | Description |
 |---|---|---|---|
-| `GET` | `/` | Pubblica | Homepage con statistiche delle segnalazioni |
-| `GET` / `POST` | `/login` | Pubblica | Pagina e invio del login |
-| `POST` | `/logout` | Autenticato | Logout e chiusura della sessione |
-| `GET` | `/segnalazioni` | Pubblica | Elenco delle segnalazioni |
-| `GET` | `/segnalazioni/:id` | Pubblica | Dettaglio di una segnalazione |
-| `GET` / `POST` | `/segnalazioni/nuova` | Autenticato | Creazione nuova segnalazione |
-| `GET` / `POST` | `/segnalazioni/:id/modifica` | `admin` o autore | Modifica segnalazione esistente |
+| `GET` | `/` | Public | Homepage with ticket statistics |
+| `GET` / `POST` | `/login` | Public | Login form and authentication |
+| `POST` | `/logout` | Authenticated | Logout and destroy session |
+| `GET` | `/segnalazioni` | Public | List of all tickets |
+| `GET` | `/segnalazioni/:id` | Public | Ticket detail page |
+| `GET` / `POST` | `/segnalazioni/nuova` | Authenticated | Create a new ticket |
+| `GET` / `POST` | `/segnalazioni/:id/modifica` | `admin` or author | Edit an existing ticket |
 
-## Autore
+## Author
 
-Realizzato da [Semeraro Vito](https://github.com/semerarovito28-ai).
+Built by [Semeraro Vito](https://github.com/semerarovito28-ai).
