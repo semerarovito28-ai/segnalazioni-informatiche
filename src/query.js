@@ -61,6 +61,49 @@ async function creaSegnalazione(utente,titolo, categoria, descrizione, ambiente,
     return rows.insertId; 
 }
 
+async function cercaSegnalazioni(stato, categoria, priorita, titolo) {
+    let query = "SELECT * FROM segnalazioni";
+    const parametri = [];
+
+    let iniziato = false;
+
+    if (stato) {
+        iniziato = true;
+        query += " WHERE stato = ?";
+        parametri.push(stato);
+    }
+    if (categoria) {
+        if (!iniziato) {
+            query += " WHERE categoria LIKE ?";
+            iniziato = true;
+        } else {
+            query += " AND categoria LIKE ?";
+        }
+        parametri.push(`%${categoria}%`);
+    }
+    if (priorita) {
+        if (!iniziato) {
+            query += " WHERE priorita = ?";
+            iniziato = true;
+        } else {
+            query += " AND priorita = ?";
+        }
+        parametri.push(priorita);
+    }
+    if (titolo) {
+        if (!iniziato) {
+            query += " WHERE titolo LIKE ?";
+            iniziato = true;
+        } else {
+            query += " AND titolo LIKE ?";
+        }
+        parametri.push(`%${titolo}%`);
+    }
+
+    const [rows] = await pool.execute(query, parametri);
+    return rows;
+}
+
 module.exports = {
   getSegnalazioni,
   getSegnalazioniAperte,
@@ -72,6 +115,7 @@ module.exports = {
   getSegnalazioniPerId,
   modificaSegnalazione,
   trovaPerUsername,
-  creaSegnalazione
+  creaSegnalazione,
+  cercaSegnalazioni
 };
     

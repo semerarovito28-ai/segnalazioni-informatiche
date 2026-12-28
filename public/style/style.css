@@ -843,24 +843,51 @@ main form input[type="button"]:hover,
 main form.filtri-form {
   max-width: 100%;
   flex-direction: row;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
+  gap: 0.6rem;
   margin-bottom: 1.5rem;
-  padding: 1.1rem 1.25rem;
+  padding: 0.9rem 1rem;
 }
 
-main form.filtri-form input[type="text"] {
-  flex: 2;
-  min-width: 200px;
+main form.filtri-form input[type="text"],
+main form.filtri-form select {
+  min-width: 0;
+  padding: 0.62rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+main form.filtri-form input[name="titolo"] {
+  flex: 1.6;
+}
+
+main form.filtri-form input[name="categoria"] {
+  flex: 1.1;
 }
 
 main form.filtri-form select {
-  flex: 1;
-  min-width: 150px;
+  flex: 1.05;
 }
 
-main form.filtri-form button[type="submit"] {
+main form.filtri-form button[type="submit"],
+main form.filtri-form .btn-secondario {
+  flex: 0 0 auto;
   margin-top: 0;
+  padding: 0.64rem 1.05rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.nessun-risultato {
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
 
 /* ---------- Table (/segnalazioni) ---------- */
@@ -1373,6 +1400,16 @@ footer p strong:hover::after {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
+  main form.filtri-form {
+    flex-wrap: wrap;
+  }
+
+  main form.filtri-form input[name="titolo"],
+  main form.filtri-form input[name="categoria"],
+  main form.filtri-form select {
+    flex: 1 1 calc(50% - 0.3rem);
+  }
+
   main:not(:has(h1)) {
     grid-template-columns: repeat(2, 1fr);
   }

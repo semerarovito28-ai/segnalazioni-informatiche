@@ -1,6 +1,6 @@
 {
   "name": "segnalazioni_informatiche",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Software per gestire le segnalazioni informatiche e le richieste di assistenza tecnica",
   "author": "Semeraro Vito",
   "type": "commonjs",

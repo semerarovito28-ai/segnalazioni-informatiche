@@ -10,6 +10,7 @@ Web application for managing IT support tickets and technical assistance request
   - `admin`: can set/change ticket status and edit any ticket.
   - `user`: new tickets are locked to `aperta` status, and users can only edit their own tickets (without changing status).
 - **Ticket CRUD**: full list view, detail view, creation, and editing.
+- **Search & combined filtering**: filter tickets on `/segnalazioni` via `GET` query parameters (`titolo`, `categoria`, `stato`, and `priorita`), with support for combined criteria, preserved input values, and an empty-state message when no results match.
 - **Modern responsive UI**: smooth animations, shared navbar and footer partials, favicon, and **automatic light/dark theme** via `prefers-color-scheme`.
 
 ## Tech Stack
@@ -94,7 +95,7 @@ Open `http://localhost:3000` in your browser.
 | `GET` | `/` | Public | Homepage with ticket statistics |
 | `GET` / `POST` | `/login` | Public | Login form and authentication |
 | `POST` | `/logout` | Authenticated | Logout and destroy session |
-| `GET` | `/segnalazioni` | Public | List of all tickets |
+| `GET` | `/segnalazioni` | Public | List and filter tickets (`titolo`, `categoria`, `stato`, `priorita`) |
 | `GET` | `/segnalazioni/:id` | Public | Ticket detail page |
 | `GET` / `POST` | `/segnalazioni/nuova` | Authenticated | Create a new ticket |
 | `GET` / `POST` | `/segnalazioni/:id/modifica` | `admin` or author | Edit an existing ticket |

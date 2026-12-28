@@ -12,6 +12,27 @@
     <main>
     <h1>Segnalazioni</h1>
     <p>Lista delle segnalazioni informatiche</p>
+    <form method="GET" action="/segnalazioni" class="filtri-form">
+        <input type="text" name="titolo" placeholder="Cerca nel titolo..." value="<%= filtri.titolo %>">
+        <input type="text" name="categoria" placeholder="Categoria..." value="<%= filtri.categoria %>">
+        <select name="stato">
+            <option value="">Tutti gli stati</option>
+            <option value="aperta" <%= filtri.stato === "aperta" ? "selected" : "" %>>Aperta</option>
+            <option value="in lavorazione" <%= filtri.stato === "in lavorazione" ? "selected" : "" %>>In lavorazione</option>
+            <option value="chiusa" <%= filtri.stato === "chiusa" ? "selected" : "" %>>Chiusa</option>
+        </select>
+        <select name="priorita">
+            <option value="">Tutte le priorità</option>
+            <option value="bassa" <%= filtri.priorita === "bassa" ? "selected" : "" %>>Bassa</option>
+            <option value="media" <%= filtri.priorita === "media" ? "selected" : "" %>>Media</option>
+            <option value="alta" <%= filtri.priorita === "alta" ? "selected" : "" %>>Alta</option>
+        </select>
+        <button type="submit">Cerca</button>
+        <a href="/segnalazioni" class="btn-secondario">Azzera</a>
+    </form>
+    <% if (segnalazioni.length === 0) { %>
+        <p class="nessun-risultato">Nessuna segnalazione trovata</p>
+    <% } else { %>
     <table>
         <thead>
             <tr>
@@ -41,6 +62,7 @@
             <% }); %>
         </tbody>
     </table>
+    <% } %>
     </main>
     <%- include('footer') %>
 </body>

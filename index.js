@@ -13,7 +13,8 @@ const {
   getSegnalazioniPerId,
   modificaSegnalazione,
   trovaPerUsername,
-  creaSegnalazione
+  creaSegnalazione,
+  cercaSegnalazioni
 } = require("./src/query");
 const { comparePassword } = require("./src/password");
 const session = require("express-session");
@@ -120,8 +121,23 @@ app.post("/logout",richiediLogin, (req, res, next) => {
 
 app.get("/segnalazioni", async (req, res,next) => {
   try {
-    const segnalazioni = await getSegnalazioni();
-    res.render("segnalazioni", { segnalazioni });
+    const statiValidi = ["aperta", "in lavorazione", "chiusa"];
+    const prioritaValide = ["bassa", "media", "alta"];
+
+    const stato = typeof req.query.stato === "string" ? req.query.stato.trim() : "";
+    const categoria = typeof req.query.categoria === "string" ? req.query.categoria.trim() : "";
+    const priorita = typeof req.query.priorita === "string" ? req.query.priorita.trim() : "";
+    const titolo = typeof req.query.titolo === "string" ? req.query.titolo.trim() : "";
+
+    const filtri = {
+      stato: statiValidi.includes(stato) ? stato : "",
+      categoria,
+      priorita: prioritaValide.includes(priorita) ? priorita : "",
+      titolo
+    };
+
+    const segnalazioni = await cercaSegnalazioni(filtri.stato, filtri.categoria, filtri.priorita, filtri.titolo);
+    res.render("segnalazioni", { segnalazioni, filtri });
   } catch (error) {
     next(error);
   }
