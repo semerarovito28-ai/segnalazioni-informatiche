@@ -22,16 +22,6 @@ async function getSegnalazioniRisolte() {
     return rows;
 }
 
-async function getSegnalazioniPriorita() {
-    const [rows] = await pool.execute("SELECT * FROM segnalazioni WHERE priorita = 'alta'");
-    return rows;
-}
-
-async function getSegnalazioniPerStato(stato) {
-    const [rows] = await pool.execute("SELECT * FROM segnalazioni WHERE stato = ?", [stato]);
-    return rows;
-}
-
 async function getSegnalazioniPerPriorita(priorita) {
     const [rows] = await pool.execute("SELECT * FROM segnalazioni WHERE priorita = ?", [priorita]);
     return rows;
@@ -109,8 +99,6 @@ module.exports = {
   getSegnalazioniAperte,
   getSegnalazioniInLavorazione,
   getSegnalazioniRisolte,
-  getSegnalazioniPriorita,
-  getSegnalazioniPerStato,
   getSegnalazioniPerPriorita,
   getSegnalazioniPerId,
   modificaSegnalazione,

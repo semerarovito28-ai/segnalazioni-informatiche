@@ -7,8 +7,6 @@ const {
   getSegnalazioniAperte,
   getSegnalazioniInLavorazione,
   getSegnalazioniRisolte,
-  getSegnalazioniPriorita,
-  getSegnalazioniPerStato,
   getSegnalazioniPerPriorita,
   getSegnalazioniPerId,
   modificaSegnalazione,
@@ -52,7 +50,7 @@ app.get("/", async (req, res,next) => {
     const segnalazioni_aperte = await getSegnalazioniAperte();
     const segnalazioni_lavorazione = await getSegnalazioniInLavorazione();
     const segnalazioni_risolte = await getSegnalazioniRisolte();
-    const segnalazioni_priorita = await getSegnalazioniPriorita();
+    const segnalazioni_priorita = await getSegnalazioniPerPriorita("alta");
     res.render("homepage", {
       num_segnalazioni: segnalazioni.length,
       segnalazioni_aperte: segnalazioni_aperte.length,
