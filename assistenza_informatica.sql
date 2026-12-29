@@ -1,3 +1,7 @@
+-- Autore: Semeraro Vito
+-- GitHub: https://github.com/semerarovito28-ai
+-- Progetto: Segnalazioni Informatiche
+
 CREATE DATABASE IF NOT EXISTS assistenza_informatica CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 USE assistenza_informatica;

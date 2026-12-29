@@ -1,3 +1,7 @@
+// Autore: Semeraro Vito
+// GitHub: https://github.com/semerarovito28-ai
+// Progetto: Segnalazioni Informatiche
+
 const express = require("express");
 const path = require("node:path");
 require("dotenv").config({ path: path.join(__dirname, ".env") });
@@ -21,6 +25,7 @@ const app = express();
 const PORTA = Number(process.env.APP_PORT || 3000);
 
 
+// Configurazione view engine, file statici e sessione
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "view"));
 app.use(express.static(path.join(__dirname, "public")));
@@ -38,12 +43,14 @@ app.use(
       maxAge: 1000 * 60 * 30
     }
   }));
+// Rende l'utente loggato disponibile in tutte le pagine EJS
 app.use((req, res, next) => {
   res.locals.utente = req.session.utente || null;
   next();
 });
 app.use(express.urlencoded({ extended: false }));
 
+// Homepage con il riepilogo delle segnalazioni
 app.get("/", async (req, res,next) => {
   try {
     const segnalazioni = await getSegnalazioni();
@@ -63,6 +70,7 @@ app.get("/", async (req, res,next) => {
   }
 });
 
+// Gestione login
 app.get("/login", (req, res) => {
   if (req.session.utente) {
     return res.redirect("/");
@@ -108,6 +116,7 @@ app.post("/login", async (req, res,next) => {
   }
 });
 
+// Logout e chiusura della sessione
 app.post("/logout",richiediLogin, (req, res, next) => {
   req.session.destroy((err) => {
     if(err)return next(err);
@@ -117,6 +126,7 @@ app.post("/logout",richiediLogin, (req, res, next) => {
   });
 });
 
+// Elenco segnalazioni con ricerca e filtri (GET)
 app.get("/segnalazioni", async (req, res,next) => {
   try {
     const statiValidi = ["aperta", "in lavorazione", "chiusa"];
@@ -141,6 +151,7 @@ app.get("/segnalazioni", async (req, res,next) => {
   }
 });
 
+// Creazione nuova segnalazione (solo utenti loggati)
 app.get("/segnalazioni/nuova",richiediLogin, (req, res) => {
   res.render("nuova_segnalazione", { errore: null, segnalazione: null });
 });
@@ -174,6 +185,7 @@ app.post("/segnalazioni/nuova",richiediLogin, async (req, res,next) => {
   }
 });
 
+// Dettaglio di una singola segnalazione
 app.get("/segnalazioni/:id", async (req, res,next) => {
   try{
     const id = Number(req.params.id);
@@ -191,6 +203,7 @@ app.get("/segnalazioni/:id", async (req, res,next) => {
   }
 });
 
+// Modifica segnalazione (admin o autore)
 app.get("/segnalazioni/:id/modifica",richiediLogin,async (req, res,next) => {
   try{ 
     const id = Number(req.params.id);
@@ -279,10 +292,12 @@ app.post("/segnalazioni/:id/modifica",richiediLogin,async (req, res, next) => {
   },
 );
 
+// Pagina non trovata (404)
 app.use((req, res) => {
   res.status(404).render("errore", { errore: "Pagina non trovata" });
 });
 
+// Gestore errori generale (500)
 app.use((errore, req, res, next) => {
   console.error("Errore non gestito:", errore);
   if (res.headersSent) {
@@ -292,6 +307,7 @@ app.use((errore, req, res, next) => {
 });
 
 
+// Verifica connessione al DB e avvia il server
 async function avviaServer() {
   try {
     await test_connessione();
@@ -307,6 +323,7 @@ async function avviaServer() {
   }
 }
 
+// Middleware per proteggere le rotte che richiedono il login
 function richiediLogin(req, res, next) {
   if (!req.session.utente) {
     return res.redirect("/login");

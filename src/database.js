@@ -1,5 +1,10 @@
+// Autore: Semeraro Vito
+// GitHub: https://github.com/semerarovito28-ai
+// Progetto: Segnalazioni Informatiche
+
 const mysql = require("mysql2/promise");
 
+// Pool di connessioni MySQL letto dalle variabili d'ambiente
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT),
@@ -11,6 +16,7 @@ const pool = mysql.createPool({
   queueLimit: 0,
 });
 
+// Controlla che il database sia raggiungibile
 async function test_connessione() {
   const connessione = await pool.getConnection();
   try {
@@ -20,6 +26,7 @@ async function test_connessione() {
   }
 }
 
+// Chiude il pool di connessioni
 async function chiudiConnessioni() {
   await pool.end();
 }
